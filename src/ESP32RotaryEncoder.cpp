@@ -109,8 +109,8 @@ void RotaryEncoder::setCircular( bool circleValues )
 void RotaryEncoder::setStepValue( long stepValue )
 {
   ESP_LOGD( LOG_TAG, "stepValue = %ld", stepValue );
-  if( stepValue > maxEncoderValue || stepValue < minEncoderValue )
-    ESP_LOGW( LOG_TAG, "Step value (%ld) is outside the bounds (%ld...%ld); behavior is undefined.", stepValue, minEncoderValue, maxEncoderValue );
+  if( stepValue <= 0 )
+    ESP_LOGW(LOG_TAG, "Step value (%ld) must be greater than zero.", stepValue);
 
   portENTER_CRITICAL( &mux );
   this->stepValue = stepValue;
